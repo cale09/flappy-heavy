@@ -1,0 +1,4 @@
+*.vmt -text
+*.res -text
+*.vtf binary
+*.gif binary

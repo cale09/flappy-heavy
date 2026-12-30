@@ -1,0 +1,457 @@
+// Flappy Heavy. Generated: every flappy material runs the same little game.
+"UnlitGeneric"
+{
+	"$basetexture"	"vgui\replay\thumbnails\flappy\digits"
+	"$translucent"	"1"
+	"$vertexcolor"	"1"
+	"$vertexalpha"	"1"
+	"$no_fullbright"	"1"
+	"$ignorez"	"1"
+	"$cheapwaterstartdistance"	"0.0"
+	"$cheapwaterenddistance"	"0.0"
+	"$f_zero"	"0.0"
+	"$f_one"	"1.0"
+	"$f_half"	"0.5"
+	"$f_id0"	"0.5"
+	"$f_lock"	"0.6"
+	"$f_y0"	"0.4"
+	"$f_s0"	"0.35"
+	"$f_g"	"2.6"
+	"$f_negj"	"-0.75"
+	"$f_sp0"	"0.55"
+	"$f_spk"	"0.012"
+	"$f_scoff"	"0.2"
+	"$f_eight"	"8.0"
+	"$f_ten"	"10.0"
+	"$f_phi"	"0.618034"
+	"$f_lo"	"0.27"
+	"$f_rng"	"0.4"
+	"$f_w"	"0.2"
+	"$f_h"	"0.14500000000000002"
+	"$f_floor"	"0.88"
+	"$f_t"	"0.0"
+	"$f_tp"	"0.0"
+	"$f_dt"	"0.0"
+	"$f_d"	"0.0"
+	"$f_idp"	"0.0"
+	"$f_flap"	"0.0"
+	"$f_ready"	"0.0"
+	"$f_idle"	"0.0"
+	"$f_start"	"0.0"
+	"$f_a"	"0.0"
+	"$f_y"	"0.4"
+	"$f_v"	"0.0"
+	"$f_s"	"0.35"
+	"$f_fa"	"0.0"
+	"$f_tmp"	"0.0"
+	"$f_sp"	"0.55"
+	"$f_score"	"0.0"
+	"$f_u"	"0.0"
+	"$f_k"	"0.0"
+	"$f_dist"	"0.0"
+	"$f_gap"	"0.0"
+	"$f_off"	"0.0"
+	"$f_hx"	"0.0"
+	"$f_hy"	"0.0"
+	"$f_hit"	"0.0"
+	"$f_dead"	"0.0"
+	"$f_best"	"0.0"
+	"$f_r1"	"0.0"
+	"$f_cell"	"0.0625"
+	"$f_pos"	"[0.0 0.0]"
+	"$f_center"	"[0.0 0.0]"
+	"$f_scale"	"[0.0625 1]"
+	"Proxies"
+	{
+		"WaterLOD"
+		{
+		}
+		"LinearRamp"
+		{
+			"rate"	"1"
+			"initialValue"	"0"
+			"resultVar"	"$f_t"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_t"
+			"srcVar2"	"$f_tp"
+			"resultVar"	"$f_dt"
+		}
+		"Clamp"
+		{
+			"srcVar1"	"$f_dt"
+			"min"	"0"
+			"max"	"0.05"
+			"resultVar"	"$f_dt"
+		}
+		"Equals"
+		{
+			"srcVar1"	"$f_t"
+			"resultVar"	"$f_tp"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$cheapwaterstartdistance"
+			"srcVar2"	"$f_idp"
+			"resultVar"	"$f_d"
+		}
+		"Abs"
+		{
+			"srcVar1"	"$f_d"
+			"resultVar"	"$f_d"
+		}
+		"Equals"
+		{
+			"srcVar1"	"$cheapwaterstartdistance"
+			"resultVar"	"$f_idp"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_d"
+			"srcVar2"	"$f_id0"
+			"lessEqualVar"	"$f_zero"
+			"greaterVar"	"$f_one"
+			"resultVar"	"$f_flap"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_dead"
+			"srcVar2"	"$f_lock"
+			"lessEqualVar"	"$f_zero"
+			"greaterVar"	"$f_one"
+			"resultVar"	"$f_ready"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_one"
+			"srcVar2"	"$f_a"
+			"resultVar"	"$f_idle"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_flap"
+			"srcVar2"	"$f_idle"
+			"resultVar"	"$f_start"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_start"
+			"srcVar2"	"$f_ready"
+			"resultVar"	"$f_start"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_start"
+			"srcVar2"	"$f_zero"
+			"lessEqualVar"	"$f_y"
+			"greaterVar"	"$f_y0"
+			"resultVar"	"$f_y"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_start"
+			"srcVar2"	"$f_zero"
+			"lessEqualVar"	"$f_s"
+			"greaterVar"	"$f_s0"
+			"resultVar"	"$f_s"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_a"
+			"srcVar2"	"$f_start"
+			"resultVar"	"$f_a"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_g"
+			"srcVar2"	"$f_dt"
+			"resultVar"	"$f_tmp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_v"
+			"srcVar2"	"$f_tmp"
+			"resultVar"	"$f_v"
+		}
+		"Clamp"
+		{
+			"srcVar1"	"$f_v"
+			"min"	"-2"
+			"max"	"1.5"
+			"resultVar"	"$f_v"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_flap"
+			"srcVar2"	"$f_a"
+			"resultVar"	"$f_fa"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_fa"
+			"srcVar2"	"$f_zero"
+			"lessEqualVar"	"$f_v"
+			"greaterVar"	"$f_negj"
+			"resultVar"	"$f_v"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_v"
+			"srcVar2"	"$f_dt"
+			"resultVar"	"$f_tmp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_y"
+			"srcVar2"	"$f_tmp"
+			"resultVar"	"$f_y"
+		}
+		"Clamp"
+		{
+			"srcVar1"	"$f_y"
+			"min"	"0.05"
+			"max"	"0.88"
+			"resultVar"	"$f_y"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_sp"
+			"srcVar2"	"$f_dt"
+			"resultVar"	"$f_tmp"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_tmp"
+			"srcVar2"	"$f_a"
+			"resultVar"	"$f_tmp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_s"
+			"srcVar2"	"$f_tmp"
+			"resultVar"	"$f_s"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_s"
+			"srcVar2"	"$f_scoff"
+			"resultVar"	"$f_score"
+		}
+		"Int"
+		{
+			"srcVar1"	"$f_score"
+			"resultVar"	"$f_score"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_score"
+			"srcVar2"	"$f_spk"
+			"resultVar"	"$f_sp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_sp"
+			"srcVar2"	"$f_sp0"
+			"resultVar"	"$f_sp"
+		}
+		"Clamp"
+		{
+			"srcVar1"	"$f_sp"
+			"min"	"0.55"
+			"max"	"0.95"
+			"resultVar"	"$f_sp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_s"
+			"srcVar2"	"$f_half"
+			"resultVar"	"$f_u"
+		}
+		"Int"
+		{
+			"srcVar1"	"$f_u"
+			"resultVar"	"$f_k"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_u"
+			"srcVar2"	"$f_k"
+			"resultVar"	"$f_dist"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_dist"
+			"srcVar2"	"$f_half"
+			"resultVar"	"$f_dist"
+		}
+		"Abs"
+		{
+			"srcVar1"	"$f_dist"
+			"resultVar"	"$f_dist"
+		}
+		"Divide"
+		{
+			"srcVar1"	"$f_k"
+			"srcVar2"	"$f_eight"
+			"resultVar"	"$f_gap"
+		}
+		"Frac"
+		{
+			"srcVar1"	"$f_gap"
+			"resultVar"	"$f_gap"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_gap"
+			"srcVar2"	"$f_eight"
+			"resultVar"	"$f_gap"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_gap"
+			"srcVar2"	"$f_phi"
+			"resultVar"	"$f_gap"
+		}
+		"Frac"
+		{
+			"srcVar1"	"$f_gap"
+			"resultVar"	"$f_gap"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_gap"
+			"srcVar2"	"$f_rng"
+			"resultVar"	"$f_gap"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_gap"
+			"srcVar2"	"$f_lo"
+			"resultVar"	"$f_gap"
+		}
+		"Subtract"
+		{
+			"srcVar1"	"$f_y"
+			"srcVar2"	"$f_gap"
+			"resultVar"	"$f_off"
+		}
+		"Abs"
+		{
+			"srcVar1"	"$f_off"
+			"resultVar"	"$f_off"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_dist"
+			"srcVar2"	"$f_w"
+			"lessEqualVar"	"$f_one"
+			"greaterVar"	"$f_zero"
+			"resultVar"	"$f_hx"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_off"
+			"srcVar2"	"$f_h"
+			"lessEqualVar"	"$f_zero"
+			"greaterVar"	"$f_one"
+			"resultVar"	"$f_hy"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_hx"
+			"srcVar2"	"$f_hy"
+			"resultVar"	"$f_hit"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_floor"
+			"srcVar2"	"$f_y"
+			"lessEqualVar"	"$f_one"
+			"greaterVar"	"$f_zero"
+			"resultVar"	"$f_tmp"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_hit"
+			"srcVar2"	"$f_tmp"
+			"resultVar"	"$f_hit"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_hit"
+			"srcVar2"	"$f_zero"
+			"lessEqualVar"	"$f_a"
+			"greaterVar"	"$f_zero"
+			"resultVar"	"$f_a"
+		}
+		"Add"
+		{
+			"srcVar1"	"$f_dead"
+			"srcVar2"	"$f_dt"
+			"resultVar"	"$f_dead"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_a"
+			"srcVar2"	"$f_zero"
+			"lessEqualVar"	"$f_dead"
+			"greaterVar"	"$f_zero"
+			"resultVar"	"$f_dead"
+		}
+		"LessOrEqual"
+		{
+			"srcVar1"	"$f_score"
+			"srcVar2"	"$f_best"
+			"lessEqualVar"	"$f_best"
+			"greaterVar"	"$f_score"
+			"resultVar"	"$f_best"
+		}
+		"Divide"
+		{
+			"srcVar1"	"$f_score"
+			"srcVar2"	"$f_ten"
+			"resultVar"	"$f_r1"
+		}
+		"Int"
+		{
+			"srcVar1"	"$f_r1"
+			"resultVar"	"$f_r1"
+		}
+		"Divide"
+		{
+			"srcVar1"	"$f_r1"
+			"srcVar2"	"$f_ten"
+			"resultVar"	"$f_r1"
+		}
+		"Frac"
+		{
+			"srcVar1"	"$f_r1"
+			"resultVar"	"$f_r1"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_r1"
+			"srcVar2"	"$f_ten"
+			"resultVar"	"$f_r1"
+		}
+		"Multiply"
+		{
+			"srcVar1"	"$f_r1"
+			"srcVar2"	"$f_cell"
+			"resultVar"	"$f_r1"
+		}
+		"Equals"
+		{
+			"srcVar1"	"$f_r1"
+			"resultVar"	"$f_pos[0]"
+		}
+		"TextureTransform"
+		{
+			"centerVar"	"$f_center"
+			"scaleVar"	"$f_scale"
+			"translateVar"	"$f_pos"
+			"resultVar"	"$basetexturetransform"
+		}
+	}
+}
