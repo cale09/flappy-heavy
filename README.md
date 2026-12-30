@@ -1,6 +1,6 @@
 # Flappy Heavy
 
-Flappy Bird inside the Team Fortress 2 HUD, playable while you wait to respawn. No cheats, plugins or external programs: the whole game is material proxies, and the flap button is a water rendering command.
+Flappy Bird inside the Team Fortress 2 HUD, playable while you wait to respawn. No plugins or external programs! The whole game is material proxies, and the flap button is a water rendering command. (Shoutout KNISH! see credits)
 
 ![Flappy Heavy](images/preview.gif)
 
@@ -68,6 +68,6 @@ Remove the `#base` line and the `exec` line, then set W back with `bind w +forwa
 
 ## Credits
 
-The trick of reading water distances from HUD materials with `WaterLOD` came from the repository owner. The game was built with Claude.
+The trick of reading water distances from HUD materials came from [KNISH](https://www.youtube.com/@KnishG). The game was built with Claude.
 
 Team Fortress 2 belongs to Valve. This is an unofficial fan project with original artwork and is not affiliated with Valve.
