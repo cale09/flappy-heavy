@@ -2,9 +2,9 @@
 
 Flappy Bird inside the Team Fortress 2 HUD, playable while you wait to respawn. No plugins or external programs! The whole game is material proxies, and the flap button is a water rendering command. (Shoutout KNISH! see credits)
 
-![Flappy Heavy](images/preview.gif)
+![Playing Flappy Heavy while waiting to respawn](images/gameplay.gif)
 
-*Rendered by the simulator in `tools/`, from the same material files the game uses.*
+[Full clip with sound](images/gameplay.mp4)
 
 ## Install
 
@@ -61,6 +61,8 @@ python tools/sim.py
 ```
 
 `build.py` regenerates the materials and textures. `sim.py` has a bot play them outside TF2, and `--gif` re-renders the preview.
+
+![The bot playing in the simulator](images/preview.gif)
 
 ## Uninstall
 
